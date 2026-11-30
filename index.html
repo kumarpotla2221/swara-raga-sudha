@@ -588,7 +588,7 @@
     }
 
     .tribute h2 em {
-      font-style: normal;
+      font-style: poppins;
       color: var(--red)
     }
 
@@ -1420,36 +1420,33 @@
       font: 700 1.2rem var(--head)
     }
 
+    /* founders: large portrait cards with "leaf" rounded corners, label + name + bio underneath */
+    .founders-sec {
+      background: #f4efe8
+    }
+
+    .founders-sec .lede {
+      max-width: 58ch
+    }
+
     .founders {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 46px
+      gap: 36px;
+      margin-top: 50px
     }
 
     .founder {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(200px, 42%) 1fr;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px -28px rgba(31, 36, 46, .35);
-      transition: transform .35s ease, box-shadow .35s ease
-    }
-
-    .founder:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 26px 50px -26px rgba(209, 32, 47, .35)
+      margin: 0
     }
 
     .founder-photo {
       position: relative;
       margin: 0;
-      min-height: 340px;
-      background: var(--blush2);
-      overflow: hidden
+      aspect-ratio: 1 / 1.1;
+      border-radius: 18px 72px 18px 72px;
+      overflow: hidden;
+      background: #e9e2d8
     }
 
     .founder-photo img {
@@ -1459,59 +1456,36 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform .6s ease
+      transition: transform .7s ease
     }
 
     .founder:hover .founder-photo img {
-      transform: scale(1.04)
-    }
-
-    /* soft fade from photo into the card + gold accent edge */
-    .founder-photo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(22, 17, 14, .45));
-      pointer-events: none
-    }
-
-    .founder-photo::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(180deg, var(--gold), var(--red));
-      z-index: 1
+      transform: scale(1.03)
     }
 
     .founder-body {
-      padding: 32px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center
-    }
-
-    .founder h3 {
-      font-size: 1.45rem;
-      line-height: 1.2
+      padding: 26px 4px 0
     }
 
     .founder .role {
-      color: var(--red);
-      font: 600 .78rem var(--head);
-      letter-spacing: .14em;
+      color: var(--text);
+      font: 600 .74rem var(--head);
+      letter-spacing: .18em;
       text-transform: uppercase;
-      margin: 8px 0 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line)
+      margin: 0 0 8px
+    }
+
+    .founder h3 {
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      margin-bottom: 14px
     }
 
     .founder p {
       margin: 0;
-      font-size: .95rem;
-      line-height: 1.7
+      font-size: .97rem;
+      line-height: 1.75
     }
 
     .team5 {
@@ -1884,6 +1858,366 @@
       margin-bottom: 2px
     }
 
+    /* ---------- Sing With Us ---------- */
+    /* highlighted placeholder: details the committee still has to fill in (venue, date, fee…) */
+    .fill {
+      background: #fff1c2;
+      color: #7a5600;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-style: normal;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .date .fill {
+      font-size: .72rem;
+      white-space: normal;
+      padding: 0 3px
+    }
+
+    .journey.four {
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .journey.four::before {
+      left: 12%;
+      right: 12%
+    }
+
+    .langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px
+    }
+
+    .stage-art .arch {
+      aspect-ratio: 4/4.6
+    }
+
+    .sing-note {
+      margin-top: 30px;
+      padding: 18px 22px;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      font-size: .95rem
+    }
+
+    /* ---------- His Legacy page: editorial layout (scoped to .lg) ---------- */
+    .lg {
+      --cream: #f8f5ef;
+      --cream2: #f1ece4;
+      --edge: #e5ddd1;
+      --maroon: #8a2a22
+    }
+
+    .lg section {
+      padding: 96px 0;
+      border-top: 1px solid var(--edge)
+    }
+
+    .lg .lg-a {
+      background: var(--cream)
+    }
+
+    .lg .lg-b {
+      background: var(--cream2)
+    }
+
+    .lg .lg-top {
+      border-top: 0;
+      padding-top: 80px
+    }
+
+    /* plain, small maroon labels instead of the instrument ornament */
+    .lg .eyebrow {
+      color: var(--maroon);
+      font-size: .72rem;
+      letter-spacing: .2em;
+      margin-bottom: 12px
+    }
+
+    .lg .eyebrow::before,
+    .lg .eyebrow::after,
+    .lg .eyebrow + h2::after {
+      display: none
+    }
+
+    .lg .eyebrow .te {
+      font-size: .82rem;
+      color: var(--text)
+    }
+
+    .lg h1,
+    .lg h2 {
+      font-family: var(--head);
+      font-weight: 500;
+      letter-spacing: -.02em;
+      color: #1b1b1b
+    }
+
+    .lg h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem)
+    }
+
+    .lg h2 {
+      font-size: clamp(2rem, 3.8vw, 2.9rem)
+    }
+
+    .lg h3 {
+      font-weight: 500;
+      color: #1b1b1b
+    }
+
+    .lg .lede {
+      margin-top: 14px
+    }
+
+    .lg-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-top: 36px
+    }
+
+    .lg-cols p {
+      margin: 0 0 18px
+    }
+
+    /* gold-edged callout */
+    .lg-call {
+      margin: 40px 0 0;
+      padding: 34px 40px;
+      background: var(--cream2);
+      border-left: 4px solid var(--gold)
+    }
+
+    .lg-b .lg-call {
+      background: var(--cream)
+    }
+
+    .lg-tagline {
+      margin: 0;
+      font: italic 400 clamp(1.7rem, 3.4vw, 2.6rem)/1.2 var(--head);
+      color: var(--maroon);
+      letter-spacing: -.01em
+    }
+
+    .lg-call .lg-tagline {
+      color: #1b1b1b
+    }
+
+    .lg-top .lg-call .lg-tagline {
+      color: var(--maroon)
+    }
+
+    .lg-label {
+      margin: 0 0 10px;
+      font: 700 .7rem var(--head);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--maroon)
+    }
+
+    /* why it matters: text left, numbered cards right */
+    .lg-why {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 48px;
+      margin-top: 36px;
+      align-items: start
+    }
+
+    .lg-why p {
+      margin: 0 0 16px;
+      font-size: .97rem
+    }
+
+    .lg-portrait {
+      margin: 0 0 24px;
+      max-width: 300px
+    }
+
+    .lg-portrait img {
+      width: 100%;
+      aspect-ratio: 1/1.1;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 14px 56px 14px 56px
+    }
+
+    .lg-portrait figcaption {
+      margin-top: 10px;
+      font: 600 .72rem var(--head);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text)
+    }
+
+    .lg-nums {
+      display: grid;
+      gap: 14px
+    }
+
+    .lg-num {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 8px;
+      padding: 26px 30px;
+      background: var(--cream);
+      border-left: 3px solid var(--gold)
+    }
+
+    .lg-num i,
+    .lg-n {
+      font: italic 400 1.5rem var(--head);
+      color: var(--maroon)
+    }
+
+    .lg-num h3 {
+      font-size: 1.15rem;
+      margin: 4px 0 8px
+    }
+
+    .lg-num p {
+      margin: 0;
+      font-size: .93rem
+    }
+
+    .lg-num a,
+    .lg-call a {
+      color: var(--maroon)
+    }
+
+    /* bordered card grids */
+    .lg-grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      align-items: start
+    }
+
+    .lg-card {
+      padding: 30px 28px;
+      background: var(--cream2);
+      border: 1px solid var(--edge);
+      height: 100%
+    }
+
+    .lg-b .lg-card {
+      background: var(--cream)
+    }
+
+    .lg-card > p {
+      margin: 0;
+      font-size: .94rem
+    }
+
+    .lg-card .lg-n {
+      display: block;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px
+    }
+
+    .lg-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px
+    }
+
+    .lg-card .lg-label {
+      margin-top: 20px
+    }
+
+    .lg-bel {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-style: italic;
+      font-size: .9rem;
+      color: #1b1b1b
+    }
+
+    .lg-bel li::before {
+      content: "· "
+    }
+
+    .lg-arts h3 .te {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--tel);
+      font-size: .9rem;
+      color: var(--maroon)
+    }
+
+    .lg-val {
+      padding: 24px 26px
+    }
+
+    .lg-val h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px
+    }
+
+    /* founders + team on cream */
+    .lg .founders-sec {
+      background: var(--cream)
+    }
+
+    .lg .team5 {
+      text-align: center
+    }
+
+    /* positioning statement */
+    .lg-state {
+      border-left-color: var(--maroon);
+      font: italic 400 clamp(1.4rem, 2.6vw, 1.95rem)/1.4 var(--head);
+      color: #1b1b1b;
+      padding: 44px 48px
+    }
+
+    .lg-state em {
+      color: var(--maroon)
+    }
+
+    .lg-endline {
+      margin: 6px auto 0;
+      max-width: 30ch;
+      font: italic 400 clamp(1.4rem, 2.6vw, 1.9rem)/1.35 var(--head);
+      color: #1b1b1b
+    }
+
+    @media (max-width:880px) {
+      .lg section {
+        padding: 70px 0
+      }
+
+      .lg-cols,
+      .lg-why,
+      .lg-grid3 {
+        grid-template-columns: 1fr
+      }
+
+      .lg-cols {
+        gap: 0
+      }
+
+      .lg-call,
+      .lg-state {
+        padding: 26px 24px
+      }
+    }
+
+    @media (min-width:881px) and (max-width:1020px) {
+      .lg-grid3 {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
     /* footer */
     footer {
       background: linear-gradient(180deg, rgba(12, 12, 13, .94), rgba(12, 12, 13, .98)), url(images/godavari-sunset.jpg) center/cover;
@@ -2037,6 +2371,15 @@
       .founders {
         grid-template-columns: 1fr
       }
+
+      .journey.four {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 44px
+      }
+
+      .journey.four::before {
+        display: none
+      }
     }
 
     @media (max-width:880px) {
@@ -2098,6 +2441,10 @@
 
       .journey::before {
         display: none
+      }
+
+      .journey.four {
+        grid-template-columns: 1fr
       }
 
       .instruments {
@@ -2184,26 +2531,8 @@
         display: none
       }
 
-      .founder {
-        grid-template-columns: 1fr;
-        text-align: center
-      }
-
       .founder-photo {
-        min-height: 0;
-        aspect-ratio: 4 / 4.2
-      }
-
-      .founder-photo::before {
-        top: auto;
-        left: 0;
-        width: auto;
-        height: 4px;
-        background: linear-gradient(90deg, var(--gold), var(--red))
-      }
-
-      .founder-body {
-        padding: 26px 22px 30px
+        border-radius: 14px 48px 14px 48px
       }
 
       .foot-mem {
@@ -2294,6 +2623,7 @@
           <li><a href="#home" data-nav="home">Home</a></li>
           <li><a href="#about" data-nav="about">His Legacy</a></li>
           <li><a href="#programmes" data-nav="programmes">Programmes</a></li>
+          <li><a href="#sing" data-nav="sing">Sing With Us</a></li>
           <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
           <li><a href="#join" data-nav="join">Contact</a></li>
         </ul>
@@ -2386,6 +2716,27 @@
         </div>
       </section>
 
+      <!-- Sing with us (teaser) -->
+      <section>
+        <div class="wrap split">
+          <div class="rv">
+            <p class="eyebrow">Sing with us <span class="te">కొత్త గొంతులకు వేదిక</span></p>
+            <h2>A stage for every voice</h2>
+            <p class="lede">Do you sing well but haven't had the chance to perform? Swara Raga Sudha gives upcoming and
+              talented singers the chance to sing on a real stage, in front of a real audience.</p>
+            <p>Satish garu opened doors for many singers. We keep those doors open in his name. Film songs, devotional
+              songs, classical or folk: if you love to sing, there is a place for you at our events.</p>
+            <div class="btns"><a class="btn primary" href="#sing">Register to sing</a><a class="btn ghost"
+                href="#sing-events">Upcoming events</a></div>
+          </div>
+          <div class="tribute-art stage-art rv">
+            <div class="arch"><img src="images/concert.jpg" alt="Musicians performing on stage beside a brass lamp"
+                loading="lazy" style="object-position:40% center"></div>
+            <span class="tag-mem">Your voice deserves to be heard</span>
+          </div>
+        </div>
+      </section>
+
       <!-- Instruments -->
       <section class="dark">
         <svg class="mandala">
@@ -2430,7 +2781,8 @@
                   <path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8" />
                 </svg></div>
               <h3>A stage for you</h3>
-              <p>Just as Satish garu did, we introduce new singers to real audiences.</p>
+              <p>Just as Satish garu did, we introduce new singers to real audiences. <a href="#sing"
+                  style="color:var(--red)">Sing with us →</a></p>
             </div>
             <div class="feature rv">
               <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -2591,72 +2943,240 @@
     </div>
 
     <!-- ============ ABOUT / LEGACY ============ -->
-    <div class="view" id="v-about" hidden>
-      <div class="pagehead" style="background-image:url(images/godavari-sunset.jpg)">
+    <!-- Editorial layout (cream sections, numbered cards, gold-edged callouts). Styles are scoped under .lg -->
+    <div class="view lg" id="v-about" hidden>
+
+      <!-- 1. Our story -->
+      <section class="lg-a lg-top">
         <div class="wrap">
-          <p class="te">ఆయన వారసత్వం</p>
-          <h1>His legacy, our mission</h1>
-          <p class="crumbs"><a href="#home">Home</a> / <span>His Legacy</span></p>
-        </div>
-      </div>
-
-      <section class="tribute">
-        <div class="wrap split">
-          <div class="tribute-art rv">
-            <svg class="mandala">
-              <use href="#mandala" />
-            </svg>
-            <div class="arch"><img src="images/dr-talari-satish.png" alt="Dr. Talari Satish"></div>
-            <span class="tag-mem">Dr. Talari Satish garu</span>
+          <p class="eyebrow">Our story <span class="te">మా కథ</span></p>
+          <h1>His Legacy</h1>
+          <div class="lg-cols">
+            <div>
+              <p>Music does not live on by itself. It lives because someone sings it again, teaches it again and
+                passes it on. Dr. Talari Satish garu understood this better than most.</p>
+              <p>Indian tradition speaks of 64 arts (చతుష్షష్టి కళలు). Very few people master even one. Satish garu
+                mastered 19 of them, and singing was the art closest to his heart. He gave a great many stage
+                performances, and audiences remembered his voice long after the programme ended.</p>
+            </div>
+            <div>
+              <p>Just as important was what he did off the stage. He guided singers, encouraged them and introduced
+                them to audiences who might never otherwise have heard them.</p>
+              <p>After his passing, his sister and brother-in-law founded Swara Raga Sudha in his name. The letters
+                <b>DTS</b> stand for him, and the organisation does what he always did: bring out the singer in
+                everyone.</p>
+            </div>
           </div>
-          <div class="rv">
-            <p class="eyebrow">In loving memory <span class="te">స్మృతిలో</span></p>
-            <h2>Dr. Talari Satish garu</h2>
-            <p class="lede">Indian tradition speaks of 64 arts (చతుష్షష్టి కళలు), covering music, poetry, painting,
-              drama and many more. Very few people master even one. Dr. Talari Satish garu mastered 19 of them.</p>
-            <p>Singing was his first love. He gave a great many stage performances, and he was known just as much for
-              his generosity: he helped many people learn to sing and introduced them to the stage.</p>
-            <p>When he passed away, his sister and brother-in-law decided that his work should not stop. Swara Raga
-              Sudha (DTS) is their tribute: an organisation in his name that does what he always did, which is to
-              bring out the singer in everyone.</p>
-            <div class="quote">“His voice is silent now, but every singer we train carries a part of it.”<small>Swara
-                Raga Sudha</small></div>
+          <div class="lg-call rv">
+            <p class="lg-tagline">Every voice heard. Every song remembered. His music carried forward.</p>
           </div>
         </div>
       </section>
 
-      <section class="pink">
-        <div class="wrap split">
-          <div class="rv">
-            <p class="eyebrow">19 of 64 <span class="te">కళలు</span></p>
-            <h2>The arts he mastered</h2>
-            <p class="lede">Singing was at the centre, but his talent reached far beyond it.</p>
-            <p class="sample">Add the list of the 19 arts here (for example: vocal music, instrumental music, drama,
-              poetry…).</p>
+      <!-- 2. Why it matters -->
+      <section class="lg-b">
+        <div class="wrap">
+          <p class="eyebrow">Why Swara Raga Sudha matters today <span class="te">మా అవసరం</span></p>
+          <h2>Honouring his memory, nurturing new voices</h2>
+          <div class="lg-why">
+            <div class="rv">
+              <figure class="lg-portrait"><img src="images/dr-talari-satish.png" alt="Dr. Talari Satish garu">
+                <figcaption>Dr. Talari Satish garu</figcaption>
+              </figure>
+              <p>Rajahmundry has always been home to poets, artists and singers. Yet many talented voices never reach
+                a stage. They sing at home, in temples or at family functions, and are never heard beyond them.</p>
+              <p>Swara Raga Sudha exists to close that gap, the way Satish garu did for so many. We focus on three
+                things:</p>
+            </div>
+            <div class="lg-nums">
+              <div class="lg-num rv"><i>01</i>
+                <div>
+                  <h3>Giving new voices a stage</h3>
+                  <p>Open-stage evenings, theme nights and concerts where upcoming and talented singers perform for a
+                    real audience. <a href="#sing">Sing with us →</a></p>
+                </div>
+              </div>
+              <div class="lg-num rv"><i>02</i>
+                <div>
+                  <h3>Training with proper foundations</h3>
+                  <p>Weekly classes in swara, sruti and laya, from the first lessons to concert preparation.</p>
+                </div>
+              </div>
+              <div class="lg-num rv"><i>03</i>
+                <div>
+                  <h3>Keeping his memory alive</h3>
+                  <p>An annual programme in his name, and a community that carries his generosity forward.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <ul class="list rv">
-            <li>Vocal music (గాత్రం), his first love</li>
-            <li>Stage performance</li>
-            <li>Teaching and mentoring singers</li>
-            <li><i>Art to be added</i></li>
-            <li><i>Art to be added</i></li>
-          </ul>
         </div>
       </section>
 
-      <section>
-        <div class="wrap center">
+      <!-- 3. Vision · Mission · Purpose -->
+      <section class="lg-a">
+        <div class="wrap">
+          <p class="eyebrow">Our direction <span class="te">మా దిశ</span></p>
+          <h2>Vision · Mission · Purpose</h2>
+          <div class="lg-grid3">
+            <div class="lg-card rv">
+              <p class="lg-label">Vision</p>
+              <p>A Rajahmundry where every talented singer, young or old, has the training, the confidence and the
+                stage to be heard.</p>
+            </div>
+            <div class="lg-card rv">
+              <p class="lg-label">Mission</p>
+              <p>Swara Raga Sudha (DTS) teaches singing with proper foundations, presents concerts and open-stage
+                events, introduces upcoming singers to audiences, preserves Telugu keertanas and compositions, and
+                supports students who cannot afford training.</p>
+            </div>
+            <div class="lg-card rv">
+              <p class="lg-label">Purpose</p>
+              <p>To continue the work Dr. Talari Satish garu did all his life: finding voices, encouraging them and
+                giving them a place to sing.</p>
+            </div>
+          </div>
+          <div class="lg-call rv">
+            <p class="lg-label">Core belief</p>
+            <p class="lg-tagline">“Every voice deserves a stage.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pillars -->
+      <section class="lg-b">
+        <div class="wrap">
+          <p class="eyebrow">Our pillars <span class="te">మా మూలస్తంభాలు</span></p>
+          <h2>Five pillars, one purpose.</h2>
+          <div class="lg-grid3">
+            <div class="lg-card rv"><i class="lg-n">01</i>
+              <h3>Training</h3>
+              <p>Swara, sruti and laya taught step by step, from sarali varisai to keertanas and light music.</p>
+              <p class="lg-label">We believe</p>
+              <ul class="lg-bel">
+                <li>Practice matters more than talent</li>
+                <li>Every learner deserves good foundations</li>
+                <li>Learning should be affordable</li>
+              </ul>
+            </div>
+            <div class="lg-card rv"><i class="lg-n">02</i>
+              <h3>A Stage for New Voices</h3>
+              <p>Open-stage evenings, theme nights and concerts where upcoming singers perform for a live audience.</p>
+              <p class="lg-label">We believe</p>
+              <ul class="lg-bel">
+                <li>Talent needs opportunity</li>
+                <li>Every voice deserves to be heard</li>
+                <li>Confidence grows on stage</li>
+              </ul>
+            </div>
+            <div class="lg-card rv"><i class="lg-n">03</i>
+              <h3>Preserving Our Heritage</h3>
+              <p>Songs of Tyagaraja, Annamayya and Ramadasu, Telugu film classics and folk songs, learnt with meaning
+                and bhava.</p>
+              <p class="lg-label">We believe</p>
+              <ul class="lg-bel">
+                <li>Tradition lives when it is sung</li>
+                <li>Old songs need new voices</li>
+                <li>Meaning matters as much as melody</li>
+              </ul>
+            </div>
+            <div class="lg-card rv"><i class="lg-n">04</i>
+              <h3>Community</h3>
+              <p>A warm circle of singers, accompanists, teachers and listeners who learn from and support each other.
+              </p>
+              <p class="lg-label">We believe</p>
+              <ul class="lg-bel">
+                <li>Music grows in company</li>
+                <li>Seniors guide, newcomers inspire</li>
+                <li>Everyone belongs</li>
+              </ul>
+            </div>
+            <div class="lg-card rv"><i class="lg-n">05</i>
+              <h3>Remembrance</h3>
+              <p>An annual programme in memory of Dr. Talari Satish garu, and a gallery of his performances and our
+                programmes.</p>
+              <p class="lg-label">We believe</p>
+              <ul class="lg-bel">
+                <li>His music lives in every singer</li>
+                <li>Gratitude keeps us grounded</li>
+                <li>A legacy is something we do, not something we keep</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. The arts he mastered -->
+      <section class="lg-a">
+        <div class="wrap">
+          <p class="eyebrow">19 of 64 <span class="te">కళలు</span></p>
+          <h2>The arts he mastered</h2>
+          <p class="lede">Singing was at the centre, but his talent reached far beyond it.</p>
+          <div class="lg-grid3 lg-arts">
+            <div class="lg-card rv">
+              <h3>Vocal music <span class="te">గాత్రం</span></h3>
+              <p>His first love, and the art he shared most generously.</p>
+            </div>
+            <div class="lg-card rv">
+              <h3>Stage performance <span class="te">ప్రదర్శన</span></h3>
+              <p>A great many performances before live audiences.</p>
+            </div>
+            <div class="lg-card rv">
+              <h3>Teaching &amp; mentoring <span class="te">గురుత్వం</span></h3>
+              <p>Guiding singers and introducing them to the stage.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Values -->
+      <section class="lg-b">
+        <div class="wrap">
+          <p class="eyebrow">Our values <span class="te">మా విలువలు</span></p>
+          <h2>Six commitments that guide our work.</h2>
+          <div class="lg-grid3">
+            <div class="lg-card lg-val rv">
+              <h3>Sadhana</h3>
+              <p>Steady daily practice matters more than talent.</p>
+            </div>
+            <div class="lg-card lg-val rv">
+              <h3>Guru-shishya spirit</h3>
+              <p>Learning with respect for teachers, tradition and each other.</p>
+            </div>
+            <div class="lg-card lg-val rv">
+              <h3>Open doors</h3>
+              <p>No audition and no age limit. Every voice is welcome.</p>
+            </div>
+            <div class="lg-card lg-val rv">
+              <h3>Generosity</h3>
+              <p>Like Satish garu, we share what we know, freely and gladly.</p>
+            </div>
+            <div class="lg-card lg-val rv">
+              <h3>Respect</h3>
+              <p>For every singer, every accompanist and every tradition of music.</p>
+            </div>
+            <div class="lg-card lg-val rv">
+              <h3>Joy</h3>
+              <p>Music is meant to be enjoyed, by the one who sings and the one who listens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Founders -->
+      <section class="lg-a founders-sec">
+        <div class="wrap">
           <p class="eyebrow">Founders <span class="te">వ్యవస్థాపకులు</span></p>
-          <h2>Started by his family</h2>
-          <p class="lede">Swara Raga Sudha was founded by Dr. Talari Satish garu's sister and brother-in-law to
-            continue his work in Rajahmundry.</p>
-          <div class="founders" style="text-align:left">
+          <h2>Meet the Founders</h2>
+          <p class="lede">Founded by Dr. Talari Satish garu's sister and brother-in-law, anchored in Rajahmundry and
+            carrying his music to every voice that wants to be heard.</p>
+          <div class="founders">
             <div class="founder rv">
               <figure class="founder-photo">
                 <img src="images/james-watt-kommu.jpg" alt="Dr. James Watt Kommu" loading="lazy" style="object-position:55% 20%">              </figure>
               <div class="founder-body">
-                <h3>Dr. James Watt Kommu</h3>
                 <p class="role">Founder</p>
+                <h3>Dr. James Watt Kommu</h3>
                 <p>Dr. James Watt Kommu is a visionary entrepreneur, philanthropist, and Vice President of Samanvaye Foundation. He leads multiple organizations, including Global Infotech Solutions, R.L. Klein, Sonus Software Solutions, and SQL Data Solutions Inc. His leadership reflects a strong commitment to innovation, business excellence, social empowerment, and community development. As President of the Telugu Association of Utah and Founder of SJK Entertainments, he actively promotes cultural heritage and community engagement.</p>
               </div>
             </div>
@@ -2664,8 +3184,8 @@
               <figure class="founder-photo">
                 <img src="images/sudha-kommu.jpg" alt="Sudha Kommu" loading="lazy" style="object-position:50% 30%">              </figure>
               <div class="founder-body">
-                <h3>Sudha Kommu</h3>
                 <p class="role">Honorary President</p>
+                <h3>Sudha Kommu</h3>
                 <p>Sudha Kommu is a dedicated leader and philanthropist with a BA LLB qualification. As Honorary President of DTS Swara Raga Sudha, she is committed to promoting music, arts, cultural heritage, and community engagement while inspiring young talent and preserving artistic traditions.</p>
               </div>
             </div>
@@ -2673,54 +3193,37 @@
         </div>
       </section>
 
-      <section class="pink">
-        <div class="wrap split">
-          <div class="rv">
-            <p class="eyebrow">Objectives <span class="te">లక్ష్యాలు</span></p>
-            <h2>What we set out to do</h2>
-          </div>
-          <ul class="list rv">
-            <li>Teach singing with proper foundations and accessible support.</li>
-            <li>Present concerts and give new singers a stage, as he did.</li>
-            <li>Preserve and share Telugu keertanas and compositions.</li>
-            <li>Support students who cannot afford training.</li>
-            <li>Hold an annual programme in memory of Dr. Talari Satish garu.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="blush">
-        <div class="wrap center">
+      <!-- 8. Committee -->
+      <section class="lg-b">
+        <div class="wrap">
           <p class="eyebrow">Committee <span class="te">కార్యవర్గం</span></p>
           <h2>Our team</h2>
-          <p class="lede">The office bearers and executive committee who guide Swara Raga Sudha, together with our founders.</p>
+          <p class="lede">The office bearers and executive committee who guide Swara Raga Sudha, together with our
+            founders.</p>
           <div class="team5" id="team"></div>
           <h3 class="team-sub">Executive Committee Members <span class="te">కార్యవర్గ సభ్యులు</span></h3>
           <div class="team5" id="exec"></div>
         </div>
       </section>
 
-      <section>
+      <!-- 9. Positioning statement -->
+      <section class="lg-a">
+        <div class="wrap">
+          <p class="eyebrow">Who we are <span class="te">మేము ఎవరం</span></p>
+          <blockquote class="lg-call lg-state rv">“Swara Raga Sudha (DTS) is a singers' organisation in Rajahmundry,
+            founded in memory of Dr. Talari Satish garu, dedicated to <em>training singers with proper
+              foundations</em>, <em>giving upcoming voices a real stage</em>, <em>preserving our musical
+              heritage</em> and <em>carrying his generosity forward</em> for generations to come.”</blockquote>
+        </div>
+      </section>
+
+      <!-- 10. Closing call to action -->
+      <section class="lg-b lg-end">
         <div class="wrap center">
-          <p class="eyebrow">Values <span class="te">మా విలువలు</span></p>
-          <h2>What we value</h2>
-          <div class="cards">
-            <div class="card rv">
-              <div class="ico">01</div>
-              <h3>Sadhana</h3>
-              <p>Steady daily practice matters more than talent.</p>
-            </div>
-            <div class="card rv">
-              <div class="ico">02</div>
-              <h3>Guru-shishya spirit</h3>
-              <p>Learning with respect for teachers, tradition and each other.</p>
-            </div>
-            <div class="card rv">
-              <div class="ico">03</div>
-              <h3>Open doors</h3>
-              <p>No audition and no age limit. Every voice is welcome.</p>
-            </div>
-          </div>
+          <p class="eyebrow">Carry it forward <span class="te">ముందుకు సాగుదాం</span></p>
+          <p class="lg-endline">Every song sung on our stage is a song sung in his memory.</p>
+          <div class="btns" style="justify-content:center;margin-top:26px"><a class="btn primary" href="#sing">Sing
+              with us</a><a class="btn ghost" href="#join">Become a member</a></div>
         </div>
       </section>
     </div>
@@ -2886,6 +3389,277 @@
       </section>
     </div>
 
+    <!-- ============ SING WITH US ============ -->
+    <!-- Yellow "fill" spans are placeholders: replace them with the real venue, dates, fee etc. -->
+    <div class="view" id="v-sing" hidden>
+      <div class="pagehead" style="background-image:url(images/concert.jpg)">
+        <div class="wrap">
+          <p class="te">కొత్త గొంతులకు వేదిక</p>
+          <h1>A stage for every voice</h1>
+          <p class="crumbs"><a href="#home">Home</a> / <span>Sing With Us</span></p>
+          <p class="lede">In loving memory of Dr. Talari Satish garu, we give upcoming and talented singers the chance
+            to sing on a real stage, in front of a real audience.</p>
+          <div class="btns" style="justify-content:center;margin-top:28px"><a class="btn primary"
+              href="#sing-form">Apply to sing</a><a class="btn outline-w" href="#sing-events">Upcoming events</a></div>
+        </div>
+      </div>
+
+      <!-- Why -->
+      <section class="tribute">
+        <div class="wrap split">
+          <div class="tribute-art rv">
+            <svg class="mandala">
+              <use href="#mandala" />
+            </svg>
+            <div class="arch"><img src="images/dr-talari-satish.png" alt="Dr. Talari Satish"></div>
+            <span class="tag-mem">He opened doors for many singers</span>
+          </div>
+          <div class="rv">
+            <p class="eyebrow">Why we do this <span class="te">మా లక్ష్యం</span></p>
+            <h2>Every good voice needs a chance to be heard</h2>
+            <p class="lede">Dr. Talari Satish garu spent his life on stage, and he helped many singers find theirs. He
+              knew that a good voice needs more than practice. It needs a chance.</p>
+            <p>Swara Raga Sudha continues that work in his name. We look for singers with passion and talent, whatever
+              their age or background, and we give them a place to sing at our events.</p>
+            <p>You don't need a famous name or a long résumé. You only need to love singing and come prepared.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who can sing -->
+      <section class="pink">
+        <div class="wrap split">
+          <div class="rv">
+            <p class="eyebrow">Who can sing <span class="te">ఎవరు పాడవచ్చు?</span></p>
+            <h2>This stage is for you if…</h2>
+            <p class="lede">Beginners on stage, experienced at heart. We welcome every kind of singer.</p>
+            <div class="langs" aria-label="Languages">
+              <span class="tag">Telugu</span><span class="tag">Hindi</span><span class="tag">Tamil</span><span
+                class="tag">Kannada</span><span class="tag">Malayalam</span><span class="tag">Sanskrit</span>
+            </div>
+          </div>
+          <ul class="list rv">
+            <li><b>Upcoming singers</b> who have practised for years but never had a proper stage</li>
+            <li><b>Students</b> learning Carnatic, Hindustani, light music or film songs</li>
+            <li><b>Talented amateurs</b> who sing at home, in temples, at functions or in college programmes</li>
+            <li><b>Children and young voices</b>, with a parent's or guardian's consent</li>
+            <li><b>Experienced singers</b> who want to perform and guide the newcomers</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- What we offer -->
+      <section>
+        <div class="wrap center">
+          <p class="eyebrow">What we offer <span class="te">మేము ఇచ్చేది</span></p>
+          <h2>More than a microphone</h2>
+          <div class="cards">
+            <div class="card rv">
+              <div class="ico">01</div>
+              <h3>A real stage</h3>
+              <p>Sing at our regular programmes and special events, with a live audience listening.</p>
+            </div>
+            <div class="card rv">
+              <div class="ico">02</div>
+              <h3>Songs of every kind</h3>
+              <p>Film songs, devotional songs, classical pieces, folk songs and light music, in the language you love.</p>
+            </div>
+            <div class="card rv">
+              <div class="ico">03</div>
+              <h3>Support on the day</h3>
+              <p>Sound and accompaniment: <span class="fill">karaoke / live orchestra</span>. Tell us your song and we
+                will help you get ready.</p>
+            </div>
+            <div class="card rv">
+              <div class="ico">04</div>
+              <h3>Recognition</h3>
+              <p>A certificate of participation for every singer, and special mention for outstanding performances.</p>
+            </div>
+            <div class="card rv">
+              <div class="ico">05</div>
+              <h3>Guidance</h3>
+              <p>Honest feedback and warm encouragement from senior singers and music lovers in our circle.</p>
+            </div>
+            <div class="card rv">
+              <div class="ico">06</div>
+              <h3>Be seen</h3>
+              <p>Photos and videos of your performance on our Gallery and social media, with your permission.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="blush">
+        <div class="wrap center">
+          <p class="eyebrow">How it works <span class="te">ఎలా పాల్గొనాలి?</span></p>
+          <h2>From your first form to the stage</h2>
+          <div class="journey four">
+            <div class="step rv">
+              <div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M9 8h6M9 12h6M9 16h4" />
+                </svg></div>
+              <span class="te">నమోదు</span>
+              <h3>1. Register</h3>
+              <p>Fill in the form below with your details, the songs you'd like to sing and your experience.</p>
+            </div>
+            <div class="step rv">
+              <div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
+                </svg></div>
+              <span class="te">సంప్రదింపు</span>
+              <h3>2. Hear from us</h3>
+              <p>Our team will call you. We may ask for a short audio or video clip, only to choose the right song and
+                slot for you.</p>
+            </div>
+            <div class="step rv">
+              <div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M3 10h18M8 3v4M16 3v4" />
+                </svg></div>
+              <span class="te">సమయం</span>
+              <h3>3. Get your slot</h3>
+              <p>We'll give you an event, a date and a time to perform.</p>
+            </div>
+            <div class="step rv">
+              <div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="9" y="2" width="6" height="12" rx="3" />
+                  <path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8" />
+                </svg></div>
+              <span class="te">వేదిక</span>
+              <h3>4. Sing!</h3>
+              <p>Step on stage and let Rajahmundry hear your voice.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming singing events -->
+      <section id="sing-events">
+        <div class="wrap">
+          <div class="center">
+            <p class="eyebrow">Upcoming events <span class="te">రాబోయే వేదికలు</span></p>
+            <h2>Where you can sing next</h2>
+            <p class="lede">Slots are limited at every event, so register early.</p>
+          </div>
+          <div class="events" id="sing-list" style="margin-top:46px"></div>
+          <p class="sample">Highlighted text shows details still to be added.</p>
+        </div>
+      </section>
+
+      <!-- Guidelines -->
+      <section class="pink">
+        <div class="wrap split">
+          <div class="rv">
+            <p class="eyebrow">Guidelines <span class="te">నియమాలు</span></p>
+            <h2>Before you sing</h2>
+            <p class="lede">A few simple points so every singer gets a fair chance and every event runs smoothly.</p>
+          </div>
+          <ul class="list rv">
+            <li>Register at least <span class="fill">[__] days</span> before the event.</li>
+            <li>Each singer gets <span class="fill">[1–2] songs</span>, about <span class="fill">[5] minutes</span> per
+              song.</li>
+            <li>Bring your karaoke track on a pen drive or phone, or tell us in advance if you need help with one.</li>
+            <li>Please reach the venue <span class="fill">[30] minutes</span> before your slot.</li>
+            <li>Choose songs that suit a family audience.</li>
+            <li>Participation: <span class="fill">[free / ₹___ registration]</span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Registration form -->
+      <section id="sing-form">
+        <div class="wrap">
+          <p class="eyebrow">Register to sing <span class="te">పాడటానికి నమోదు</span></p>
+          <h2>Apply for a singing slot</h2>
+          <div class="join-grid">
+            <form id="singForm" novalidate>
+              <label class="f">Full name<input id="s-name" name="name" autocomplete="name"><span class="err"
+                  id="se-name"></span></label>
+              <label class="f">Phone / WhatsApp<input id="s-phone" name="phone" type="tel" autocomplete="tel"
+                  inputmode="tel"><span class="err" id="se-phone"></span></label>
+              <label class="f">Email (optional)<input id="s-email" name="email" type="email"
+                  autocomplete="email"><span class="err" id="se-email"></span></label>
+              <label class="f">Age group
+                <select id="s-age" name="age">
+                  <option>Under 12 (parent will accompany)</option>
+                  <option>12–17 (parent's consent)</option>
+                  <option selected>18–35</option>
+                  <option>36–55</option>
+                  <option>56 and above</option>
+                </select>
+              </label>
+              <label class="f">Town / city<input id="s-city" name="city" autocomplete="address-level2"
+                  placeholder="e.g. Rajahmundry"></label>
+              <label class="f">Experience
+                <select id="s-level" name="level">
+                  <option>Never sung on stage</option>
+                  <option>Sung a few times (functions, college, temple)</option>
+                  <option>Regular stage singer</option>
+                  <option>Trained singer (classical or light)</option>
+                </select>
+              </label>
+              <label class="f full">Song you'd like to sing (song, film or album, language)<input id="s-song1"
+                  name="song1" placeholder="e.g. Song name, Film name, Telugu"><span class="err"
+                  id="se-song1"></span></label>
+              <label class="f full">Second choice (optional)<input id="s-song2" name="song2"></label>
+              <label class="f">Type of song
+                <select id="s-style" name="style">
+                  <option>Film song</option>
+                  <option>Devotional / bhakti</option>
+                  <option>Carnatic / Hindustani classical</option>
+                  <option>Light music</option>
+                  <option>Folk song</option>
+                </select>
+              </label>
+              <label class="f">Music track
+                <select id="s-track" name="track">
+                  <option>I will bring my own karaoke track</option>
+                  <option>I need help finding a track</option>
+                  <option>I will sing with live music</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <label class="f full">Link to a sample of your singing (optional)<input id="s-link" name="link"
+                  type="url" placeholder="YouTube, Instagram or Google Drive link"></label>
+              <label class="f full">Anything we should know?<textarea id="s-note" name="note"></textarea></label>
+              <div class="full"><button class="btn primary" type="submit">Prepare my application</button></div>
+              <div class="result" id="s-result" aria-live="polite">
+                <b>Application ready.</b> This page does not send forms. Copy the text below and send it to us on
+                WhatsApp or by email.
+                <pre id="s-resultText"></pre>
+                <button class="btn dark" type="button" id="s-copyBtn">Copy application</button>
+                <a class="btn ghost" id="s-waBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+                <span id="s-copied" class="err" style="color:#2b6b2f"></span>
+              </div>
+            </form>
+            <div class="contact">
+              <h3>Questions?</h3>
+              <div class="item"><b>Call or WhatsApp</b><a href="tel:+918121377720">+91 81213 77720</a></div>
+              <div class="item"><b>Email</b><a
+                  href="mailto:info@drtalariswararaagasudha.com">info@drtalariswararaagasudha.com</a></div>
+              <div class="item"><b>Venue</b><span class="fill">[Venue name and address]</span></div>
+              <div class="item"><b>In memory of</b>Dr. Talari Satish garu</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-band">
+        <svg class="mandala">
+          <use href="#mandala" />
+        </svg>
+        <div class="wrap">
+          <div>
+            <h2>Your voice deserves to be heard</h2>
+            <p>Satish garu opened doors for many singers. Today we keep those doors open for you.</p>
+          </div>
+          <a class="btn light" href="#sing-form">Register to sing</a>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ JOIN & CONTACT ============ -->
     <div class="view" id="v-join" hidden>
       <div class="pagehead" style="background-image:url(images/godavari-river.jpg)">
@@ -2976,6 +3750,7 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">His legacy</a></li>
             <li><a href="#programmes">Our programmes</a></li>
+            <li><a href="#sing">Sing with us</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#join">Contact us</a></li>
           </ul>
@@ -3127,16 +3902,23 @@
       function observe() { document.querySelectorAll('.view:not([hidden]) .rv:not(.in)').forEach(function (el) { io ? io.observe(el) : el.classList.add('in') }) }
 
       /* ---------- Page switching by hash ---------- */
-      var PAGES = ['home', 'about', 'programmes', 'gallery', 'join'];
+      var PAGES = ['home', 'about', 'programmes', 'sing', 'gallery', 'join'];
       function route() {
-        var h = (location.hash || '#home').slice(1);
-        if (PAGES.indexOf(h) < 0) h = 'home';
+        var h = (location.hash || '#home').slice(1), anchor = null;
+        /* a hash such as #sing-form points at a section inside a page: open that page, then scroll to it */
+        if (PAGES.indexOf(h) < 0) {
+          var target = h && document.getElementById(h), view = target && target.closest('.view');
+          if (view) { anchor = target; h = view.id.slice(2) } else h = 'home';
+        }
         PAGES.forEach(function (p) { document.getElementById('v-' + p).hidden = (p !== h) });
         document.querySelectorAll('[data-nav]').forEach(function (a) {
           if (a.dataset.nav === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         });
         if (heroVideo) { if (h === 'home' && heroVideo.hasAttribute('autoplay')) heroVideo.play().catch(function () { }); else heroVideo.pause(); }
-        window.scrollTo(0, 0);
+        if (anchor) {
+          var hd = document.querySelector('header.site');
+          window.scrollTo(0, anchor.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0));
+        } else window.scrollTo(0, 0);
         observe();
       }
       window.addEventListener('hashchange', route);
@@ -3174,7 +3956,46 @@
         });
       });
 
+      /* ---------- Sing With Us: events open to singers ----------
+         Replace the yellow [ ] placeholders with the real date, time and venue. */
+      var F = function (s) { return '<span class="fill">' + s + '</span>' };
+      var SING_EVENTS = [
+        { d: F('[DD]'), m: F('[Mon]'), t: "Monthly Music Evening", p: "An open evening for new and talented singers. " + F('[Time]') + " · " + F('[Venue, Rajahmundry]'), c: "Open stage" },
+        { d: F('[DD]'), m: F('[Mon]'), t: "Annual Memorial Programme, in memory of Dr. Talari Satish garu", p: "Our main event of the year: a tribute concert by the singers he inspired and the new voices carrying his work forward. " + F('[Time]') + " · " + F('[Venue]'), c: "Memorial" },
+        { d: F('[DD]'), m: F('[Mon]'), t: "Theme Night: " + F('[Ghantasala songs / Golden melodies / Devotional]'), p: "Pick a song from the theme and sing it your way. " + F('[Time]') + " · " + F('[Venue]'), c: "Theme night" }
+      ];
+      draw(document.getElementById('sing-list'), SING_EVENTS);
+
       route();
+
+      /* ---------- Sing With Us: registration form ---------- */
+      var sf = document.getElementById('singForm');
+      function sErr(id, m) { document.getElementById('se-' + id).textContent = m }
+      sf.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var n = sf.name.value.trim(), ph = sf.phone.value.replace(/[\s-]/g, ''), em = sf.email.value.trim(), s1 = sf.song1.value.trim(), ok = true;
+        sErr('name', ''); sErr('phone', ''); sErr('email', ''); sErr('song1', '');
+        if (n.length < 2) { sErr('name', 'Enter your full name.'); ok = false }
+        if (!/^(\+?91)?[6-9]\d{9}$/.test(ph)) { sErr('phone', 'Enter a 10-digit mobile number.'); ok = false }
+        if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { sErr('email', 'Enter a valid email address, or leave it empty.'); ok = false }
+        if (s1.length < 2) { sErr('song1', 'Tell us which song you would like to sing.'); ok = false }
+        if (!ok) return;
+        var txt = ['Singing slot application, Swara Raga Sudha (DTS)', '',
+          'Name: ' + n, 'Phone / WhatsApp: ' + sf.phone.value.trim(), 'Email: ' + (em || 'Not given'),
+          'Age group: ' + sf.age.value, 'Town / city: ' + (sf.city.value.trim() || 'Not given'), 'Experience: ' + sf.level.value,
+          'Song (1st choice): ' + s1, 'Song (2nd choice): ' + (sf.song2.value.trim() || 'None'),
+          'Type of song: ' + sf.style.value, 'Music track: ' + sf.track.value,
+          'Sample link: ' + (sf.link.value.trim() || 'None'), 'Notes: ' + (sf.note.value.trim() || 'None')].join('\n');
+        document.getElementById('s-resultText').textContent = txt;
+        document.getElementById('s-waBtn').href = 'https://wa.me/918121377720?text=' + encodeURIComponent(txt);
+        document.getElementById('s-result').style.display = 'block';
+        document.getElementById('s-copied').textContent = '';
+      });
+      document.getElementById('s-copyBtn').addEventListener('click', function () {
+        var t = document.getElementById('s-resultText').textContent, out = document.getElementById('s-copied');
+        try { navigator.clipboard.writeText(t).then(function () { out.textContent = 'Copied.' }, function () { out.textContent = 'Copy failed. Select the text and copy it.' }) }
+        catch (e) { out.textContent = 'Copy failed. Select the text and copy it.' }
+      });
 
       /* ---------- Composer's corner ---------- */
       var NOTES = {

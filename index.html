@@ -12,21 +12,21 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Telugu:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap"
     rel="stylesheet">
-    <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLSHHN8D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3TY0QPBTPQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3TY0QPBTPQ');
-</script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLSHHN8D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TY0QPBTPQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-3TY0QPBTPQ');
+  </script>
   <style>
     /* Layout modelled on nrityangana.in: blush-white sections, crimson accent, Kumbh Sans + Nunito,
        arched "temple" frames, black footer. Added: gold accents, video banner hero, Godavari + instrument imagery. */
@@ -55,7 +55,8 @@
     }
 
     html {
-      scroll-behavior: smooth
+      scroll-behavior: smooth;
+      overflow-x: clip
     }
 
     body {
@@ -65,7 +66,8 @@
       font-family: var(--body);
       font-size: 17px;
       line-height: 1.7;
-      overflow-x: hidden
+      overflow-x: hidden;
+      overflow-x: clip
     }
 
     img {
@@ -170,13 +172,27 @@
       --inst-tabla: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cellipse cx='14' cy='6' rx='8' ry='2.5'/%3E%3Cpath d='M6 7h16l-2 14H8z'/%3E%3Cellipse cx='33' cy='9' rx='10' ry='2.5'/%3E%3Cpath d='M23 10h20c0 7-4 11-10 11s-10-4-10-11z'/%3E%3C/svg%3E");
     }
 
-    .eyebrow[data-inst=veena] { --inst: var(--inst-veena) }
-    .eyebrow[data-inst=tambura] { --inst: var(--inst-tambura) }
-    .eyebrow[data-inst=mridangam] { --inst: var(--inst-mridangam) }
-    .eyebrow[data-inst=venu] { --inst: var(--inst-venu) }
-    .eyebrow[data-inst=tabla] { --inst: var(--inst-tabla) }
+    .eyebrow[data-inst=veena] {
+      --inst: var(--inst-veena)
+    }
 
-    .eyebrow + h2::after {
+    .eyebrow[data-inst=tambura] {
+      --inst: var(--inst-tambura)
+    }
+
+    .eyebrow[data-inst=mridangam] {
+      --inst: var(--inst-mridangam)
+    }
+
+    .eyebrow[data-inst=venu] {
+      --inst: var(--inst-venu)
+    }
+
+    .eyebrow[data-inst=tabla] {
+      --inst: var(--inst-tabla)
+    }
+
+    .eyebrow+h2::after {
       content: "";
       display: block;
       width: 170px;
@@ -185,12 +201,12 @@
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 14'%3E%3Cg stroke='%23c9a04a' stroke-width='1'%3E%3Cpath d='M0 3.5h70M0 7h70M0 10.5h70M100 3.5h70M100 7h70M100 10.5h70'/%3E%3C/g%3E%3Ccircle cx='85' cy='7' r='6' fill='none' stroke='%23c9a04a' stroke-width='1.5'/%3E%3Ccircle cx='85' cy='7' r='2.4' fill='%23d1202f'/%3E%3Ccircle cx='74' cy='7' r='1.4' fill='%23c9a04a'/%3E%3Ccircle cx='96' cy='7' r='1.4' fill='%23c9a04a'/%3E%3C/svg%3E") center / contain no-repeat
     }
 
-    .center .eyebrow + h2::after {
+    .center .eyebrow+h2::after {
       margin-left: auto;
       margin-right: auto
     }
 
-    .eyebrow + h2 + .divider {
+    .eyebrow+h2+.divider {
       display: none
     }
 
@@ -464,21 +480,22 @@
     }
 
     .hero-video {
-    display: block;
-    width: 100%;
-    height: calc(100vh - 80px);
-    object-fit: cover;
-    object-position: center;
-    background: var(--night);
-}
+      display: block;
+      width: 100%;
+      height: calc(100vh - 80px);
+      object-fit: cover;
+      object-position: center;
+      background: var(--night);
+    }
+
     @media (max-width: 768px) {
-    .hero-video {
+      .hero-video {
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
         object-fit: cover;
+      }
     }
-}
 
     .sr-only {
       position: absolute;
@@ -599,7 +616,8 @@
 
     .tribute {
       position: relative;
-      isolation: isolate
+      isolation: isolate;
+      overflow-x: clip
     }
 
     .tribute h2 em {
@@ -1459,7 +1477,7 @@
       position: relative;
       margin: 0;
       aspect-ratio: 1 / 1.1;
-      border-radius: 18px 72px 18px 72px;
+      border-radius: 0px 120px 0px 0px;
       overflow: hidden;
       background: #e9e2d8
     }
@@ -1472,6 +1490,7 @@
       object-fit: cover;
       display: block;
       transition: transform .7s ease
+      
     }
 
     .founder:hover .founder-photo img {
@@ -1529,7 +1548,7 @@
       font-size: 1rem
     }
 
-    .team-sub + .team5 {
+    .team-sub+.team5 {
       margin-top: 30px
     }
 
@@ -1956,7 +1975,7 @@
 
     .lg .eyebrow::before,
     .lg .eyebrow::after,
-    .lg .eyebrow + h2::after {
+    .lg .eyebrow+h2::after {
       display: none
     }
 
@@ -2126,7 +2145,7 @@
       background: var(--cream)
     }
 
-    .lg-card > p {
+    .lg-card>p {
       margin: 0;
       font-size: .94rem
     }
@@ -2471,7 +2490,25 @@
       }
 
       .event {
-        grid-template-columns: 70px 1fr
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 18px
+      }
+
+      .event>div {
+        min-width: 0
+      }
+
+      .fill {
+        white-space: normal
+      }
+
+      .tribute-art .mandala {
+        width: 130%;
+        height: auto;
+        aspect-ratio: 1;
+        margin: 0;
+        translate: -50% -50%
       }
 
       .event .tag {
@@ -2667,7 +2704,7 @@
             <svg class="mandala">
               <use href="#mandala" />
             </svg>
-            <div class="arch"><img src="images/dr-talari-satish.png" alt="Dr. Talari Satish"></div>
+            <div class="arch"><img src="images/dr-talari-satish-colour.jpg" alt="Dr. Talari Satish"></div>
             <span class="tag-mem">Forever in our songs</span>
           </div>
           <div class="rv">
@@ -2979,7 +3016,8 @@
                 them to audiences who might never otherwise have heard them.</p>
               <p>After his passing, his sister and brother-in-law founded Swara Raga Sudha in his name. The letters
                 <b>DTS</b> stand for him, and the organisation does what he always did: bring out the singer in
-                everyone.</p>
+                everyone.
+              </p>
             </div>
           </div>
           <div class="lg-call rv">
@@ -3188,20 +3226,30 @@
           <div class="founders">
             <div class="founder rv">
               <figure class="founder-photo">
-                <img src="images/james-watt-kommu.jpg" alt="Dr. James Watt Kommu" loading="lazy" style="object-position:55% 20%">              </figure>
+                <img src="images/james-watt-kommu.jpg" alt="Dr. James Watt Kommu" loading="lazy"
+                  style="object-position:55% 20%">
+              </figure>
               <div class="founder-body">
                 <p class="role">Founder</p>
                 <h3>Dr. James Watt Kommu</h3>
-                <p>Dr. James Watt Kommu is a visionary entrepreneur, philanthropist, and Vice President of Samanvaye Foundation. He leads multiple organizations, including Global Infotech Solutions, R.L. Klein, Sonus Software Solutions, and SQL Data Solutions Inc. His leadership reflects a strong commitment to innovation, business excellence, social empowerment, and community development. As President of the Telugu Association of Utah and Founder of SJK Entertainments, he actively promotes cultural heritage and community engagement.</p>
+                <p>Dr. James Watt Kommu is a visionary entrepreneur, philanthropist, and Vice President of Samanvaye
+                  Foundation. He leads multiple organizations, including Global Infotech Solutions, R.L. Klein, Sonus
+                  Software Solutions, and SQL Data Solutions Inc. His leadership reflects a strong commitment to
+                  innovation, business excellence, social empowerment, and community development. As President of the
+                  Telugu Association of Utah and Founder of SJK Entertainments, he actively promotes cultural heritage
+                  and community engagement.</p>
               </div>
             </div>
             <div class="founder rv">
               <figure class="founder-photo">
-                <img src="images/sudha-kommu.jpg" alt="Sudha Kommu" loading="lazy" style="object-position:50% 30%">              </figure>
+                <img src="images/sudha-kommu.jpg" alt="Sudha Kommu" loading="lazy" style="object-position:50% 30%">
+              </figure>
               <div class="founder-body">
                 <p class="role">Honorary President</p>
                 <h3>Sudha Kommu</h3>
-                <p>Sudha Kommu is a dedicated leader and philanthropist with a BA LLB qualification. As Honorary President of DTS Swara Raga Sudha, she is committed to promoting music, arts, cultural heritage, and community engagement while inspiring young talent and preserving artistic traditions.</p>
+                <p>Sudha Kommu is a dedicated leader and philanthropist with a BA LLB qualification. As Honorary
+                  President of DTS Swara Raga Sudha, she is committed to promoting music, arts, cultural heritage, and
+                  community engagement while inspiring young talent and preserving artistic traditions.</p>
               </div>
             </div>
           </div>
@@ -3343,6 +3391,7 @@
         <div class="wrap">
           <div class="filters" role="group" aria-label="Filter gallery" id="galFilters">
             <button class="chip" type="button" data-g="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-g="dts" aria-pressed="false">Dr. Talari Satish</button>
             <button class="chip" type="button" data-g="legend" aria-pressed="false">Legends</button>
             <button class="chip" type="button" data-g="inst" aria-pressed="false">Instruments</button>
             <button class="chip" type="button" data-g="river" aria-pressed="false">Godavari</button>
@@ -3477,7 +3526,8 @@
             <div class="card rv">
               <div class="ico">02</div>
               <h3>Songs of every kind</h3>
-              <p>Film songs, devotional songs, classical pieces, folk songs and light music, in the language you love.</p>
+              <p>Film songs, devotional songs, classical pieces, folk songs and light music, in the language you love.
+              </p>
             </div>
             <div class="card rv">
               <div class="ico">03</div>
@@ -3594,8 +3644,8 @@
                   id="se-name"></span></label>
               <label class="f">Phone / WhatsApp<input id="s-phone" name="phone" type="tel" autocomplete="tel"
                   inputmode="tel"><span class="err" id="se-phone"></span></label>
-              <label class="f">Email (optional)<input id="s-email" name="email" type="email"
-                  autocomplete="email"><span class="err" id="se-email"></span></label>
+              <label class="f">Email (optional)<input id="s-email" name="email" type="email" autocomplete="email"><span
+                  class="err" id="se-email"></span></label>
               <label class="f">Age group
                 <select id="s-age" name="age">
                   <option>Under 12 (parent will accompany)</option>
@@ -3636,8 +3686,8 @@
                   <option>Not sure yet</option>
                 </select>
               </label>
-              <label class="f full">Link to a sample of your singing (optional)<input id="s-link" name="link"
-                  type="url" placeholder="YouTube, Instagram or Google Drive link"></label>
+              <label class="f full">Link to a sample of your singing (optional)<input id="s-link" name="link" type="url"
+                  placeholder="YouTube, Instagram or Google Drive link"></label>
               <label class="f full">Anything we should know?<textarea id="s-note" name="note"></textarea></label>
               <div class="full"><button class="btn primary" type="submit">Prepare my application</button></div>
               <div class="result" id="s-result" aria-live="polite">
@@ -3737,7 +3787,8 @@
               <div class="item"><b>Founder</b>Dr. James Watt Kommu</div>
               <div class="item"><b>Place</b>Rajahmundry, Andhra Pradesh<br>Add the full address and a map link</div>
               <div class="item"><b>Phone</b><a href="tel:+918121377720">+91 81213 77720</a></div>
-              <div class="item"><b>Email</b><a href="mailto:info@drtalariswararaagasudha.com">info@drtalariswararaagasudha.com</a></div>
+              <div class="item"><b>Email</b><a
+                  href="mailto:info@drtalariswararaagasudha.com">info@drtalariswararaagasudha.com</a></div>
             </div>
           </div>
         </div>
@@ -3857,12 +3908,20 @@
       var gal = document.getElementById('gallery'), cr = document.getElementById('credits');
       function addTile(p, cat, sub) {
         var f = document.createElement('figure'); f.className = 'tile'; f.dataset.cat = cat; f.setAttribute('role', 'listitem');
-        f.innerHTML = '<img loading="lazy" src="images/' + p.k + '.jpg" alt="' + esc(p.alt || p.n) + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '><figcaption>' + esc(p.n) + '<span>' + esc(sub) + '</span></figcaption>';
+        f.innerHTML = '<img loading="lazy" src="images/' + (p.src || p.k + '.jpg') + '" alt="' + esc(p.alt || p.n) + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' + (sub ? '<figcaption>' + esc(p.n) + '<span>' + esc(sub) + '</span></figcaption>' : '');
         gal.appendChild(f);
+        if (!p.u) return;
         var li = document.createElement('li');
         li.innerHTML = esc(p.n) + ': ' + esc(p.a) + ', ' + esc(p.l) + ', via <a href="' + p.u + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
         cr.appendChild(li);
       }
+      var DTS = [
+        { src: "dr-talari-satish-colour.jpg", n: "Dr. Talari Satish garu", pos: "center 15%", alt: "Dr. Talari Satish garu smiling, in a blue striped shirt with a stethoscope" },
+        { src: "dr-talari-satish.png", n: "Dr. Talari Satish garu", pos: "center 10%", alt: "Black-and-white portrait of Dr. Talari Satish garu smiling, wearing sunglasses" },
+        { src: "dr-satish-graduation.jpg", n: "Dr. Talari Satish garu", pos: "center 20%", alt: "Dr. Talari Satish garu in a graduation cap and gown with a medal" },
+        { src: "dr-satish-outdoors.jpg", n: "Dr. Talari Satish garu", pos: "42% center", alt: "Dr. Talari Satish garu smiling outdoors in a light blue shirt" }
+      ];
+      DTS.forEach(function (p) { addTile(p, 'dts', '') });
       LEGENDS.forEach(function (p) { addTile(p, 'legend', p.y + ' · ' + p.g) });
       INSTR.forEach(function (p) { addTile(p, 'inst', p.te) });
       RIVER.forEach(function (p) { addTile(p, 'river', p.g) });

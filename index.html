@@ -3935,11 +3935,11 @@
       ];
       /* Executive committee members */
       var EXEC = [
-        ["Ms. P. Girija Rani", "Executive Committee Member", "కార్యవర్గ సభ్యులు", "p-girija-rani"],
-        ["Dharma Raju", "Executive Committee Member", "కార్యవర్గ సభ్యులు"],
-        ["Suneetha Chowdary", "Executive Committee Member", "కార్యవర్గ సభ్యులు", "suneetha-chowdary"],
-        ["Murali Rayapati", "Executive Committee Member", "కార్యవర్గ సభ్యులు", "murali-rayapati"],
-        ["Sarath Babu Garapati", "Executive Committee Member", "కార్యవర్గ సభ్యులు", "sarath-babu-garapati"]
+        ["Ms. P. Girija Rani", "", "", "p-girija-rani"],
+        ["Dharma Raju", "", ""],
+        ["Suneetha Chowdary", "", "", "suneetha-chowdary"],
+        ["Murali Rayapati", "", "", "murali-rayapati"],
+        ["Sarath Babu Garapati", "", "", "sarath-babu-garapati"]
       ];
       function renderTeam(list, id) {
         var box = document.getElementById(id);
@@ -3949,7 +3949,7 @@
           var photo = t[3]
             ? '<img loading="lazy" src="images/team/' + t[3] + '.jpg" alt="' + t[0] + '">'
             : '<svg viewBox="0 0 100 125" width="60%" aria-hidden="true"><circle cx="50" cy="42" r="20" fill="#f1c9d0"/><path d="M12 125c0-28 17-46 38-46s38 18 38 46z" fill="#f1c9d0"/></svg>';
-          f.innerHTML = '<div class="photo">' + photo + '</div><b>' + t[0] + '</b><span class="te">' + t[2] + '</span><span>' + t[1] + '</span>';
+          f.innerHTML = '<div class="photo">' + photo + '</div><b>' + t[0] + '</b>' + (t[2] ? '<span class="te">' + t[2] + '</span>' : '') + (t[1] ? '<span>' + t[1] + '</span>' : '');
           box.appendChild(f);
         });
       }
